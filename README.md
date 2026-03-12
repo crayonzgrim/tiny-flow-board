@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TinyBoard
+
+링크, 메모, 이미지를 미니 캔버스 보드에 자유롭게 배치하고 공유하는 웹앱.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 에서 확인할 수 있습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## HOW TO
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. 보드 만들기
 
-## Learn More
+1. 랜딩 페이지(`/`)에서 **시작하기** 클릭
+2. 대시보드(`/dashboard`)에서 **새 보드 만들기** 클릭
+3. 보드 이름을 입력하고 **만들기** 클릭
+4. 자동으로 보드 편집 화면으로 이동됩니다
 
-To learn more about Next.js, take a look at the following resources:
+### 2. 카드 추가하기
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+보드 편집 화면 상단 툴바에서 3가지 타입의 카드를 추가할 수 있습니다.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| 버튼 | 설명 |
+|------|------|
+| **텍스트** | 빈 텍스트 카드 생성. 더블클릭하여 제목/내용 수정 |
+| **링크** | URL을 입력하면 OG 메타데이터(제목, 설명, 썸네일)를 자동으로 가져옵니다 |
+| **이미지** | 파일 선택 다이얼로그에서 이미지를 선택합니다 |
 
-## Deploy on Vercel
+카드는 마지막 마우스 커서 위치에 생성됩니다.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. 이미지 드래그 앤 드롭
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+컴퓨터에서 이미지 파일(JPG, PNG, GIF, WebP 등)을 캔버스 위에 직접 끌어다 놓으면 이미지 카드가 자동 생성됩니다. 여러 파일을 동시에 드롭할 수도 있습니다.
+
+### 4. 카드 이동하기
+
+카드를 클릭한 채로 드래그하면 자유롭게 이동할 수 있습니다. 위치는 자동으로 저장됩니다.
+
+### 5. 카드 수정/삭제
+
+- **수정**: 텍스트 카드를 더블클릭하면 편집 모드로 전환됩니다. `Escape` 키 또는 바깥 클릭으로 저장됩니다.
+- **삭제**: 카드에 마우스를 올리면 우측 상단에 삭제 버튼이 나타납니다.
+
+### 6. 캔버스 조작
+
+| 동작 | 방법 |
+|------|------|
+| **이동(팬)** | 빈 영역을 드래그 또는 스크롤 |
+| **확대/축소** | `Ctrl`(Mac: `Cmd`) + 스크롤 |
+
+### 7. 보드 제목 수정
+
+상단 툴바의 보드 이름을 클릭하면 바로 수정할 수 있습니다. 입력 후 자동 저장됩니다.
+
+### 8. 보드 삭제
+
+대시보드에서 보드 카드에 마우스를 올리면 우측 상단에 삭제 버튼이 나타납니다.
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4 + shadcn/ui
+- Framer Motion
+- Konva + react-konva
+- localStorage (서버/DB 없음)
+
+## Scripts
+
+```bash
+npm run dev      # 개발 서버
+npm run build    # 프로덕션 빌드
+npm run lint     # ESLint
+```
+
+## Deploy
+
+Vercel에 바로 배포할 수 있습니다.
+
+```bash
+npx vercel
+```
